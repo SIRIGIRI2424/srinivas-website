@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>My Website – Day 8</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            scroll-behavior: smooth; /* DAY-8 FEATURE */
+        }
+
+        /* NAVBAR */
+        nav {
+            background-color: #2c3e50;
+            padding: 12px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+        }
+
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        img {
+            width: 100%;
+            max-width: 280px;
+            border-radius: 10px;
+            display: block;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #2c3e50;
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        /* FORM */
+        form {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            max-width: 400px;
+            margin: auto;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 14px;
+            color: gray;
+        }
+
+        /* BACK TO TOP BUTTON */
+        #topBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            border: none;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            font-size: 16px;
+        }
+
+        #topBtn:hover {
+            background: #000;
+        }
+
+        /* MOBILE */
+        @media (max-width: 600px) {
+            nav a {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+</nav>
+
+<div class="container" id="home">
+    <img src="image/ramesh.jpeg" alt="My Photo">
+    <h1>Welcome to My Website</h1>
+    <p style="text-align:center;">
+        This is my personal website. I am learning web development step by step.
+    </p>
+</div>
+
+<div class="container" id="about">
+    <h2>About Me</h2>
+    <p>
+        My name is Sirigiri Srinivas.  
+        I am learning HTML, CSS and JavaScript.  
+        This website is built by me from Day-1 to Day-8.
+    </p>
+</div>
+
+<div class="container" id="contact">
+    <h2>Contact Me</h2>
+
+    <form onsubmit="sendMessage(); return false;">
+        <input type="text" id="name" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+
+    <p id="msg" style="text-align:center;"></p>
+</div>
+
+<footer>
+    <p>© 2025 My Website</p>
+</footer>
+
+<!-- BACK TO TOP BUTTON -->
+<button id="topBtn" onclick="goTop()">↑</button>
+
+<script>
+    function sendMessage() {
+        let name = document.getElementById("name").value;
+        document.getElementById("msg").innerHTML =
+            "Thank you " + name + "! Message received 😊";
+    }
+
+    // SHOW / HIDE TOP BUTTON
+    window.onscroll = function () {
+        let btn = document.getElementById("topBtn");
+        if (document.documentElement.scrollTop > 200) {
+            btn.style.display = "block";
+        } else {
+            btn.style.display = "none";
+        }
+    };
+
+    function goTop() {
+        document.documentElement.scrollTop = 0;
+    }
+</script>
+
+</body>
+</html>
